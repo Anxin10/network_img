@@ -291,22 +291,22 @@ export class ProtocolAnimationController {
     return new ProtocolAnimationController(timeline, hooks)
   }
 
-  static createHttpRequest(connectionId, statusCode = 200, hooks = {}) {
+  static createHttpRequest(connectionId, options = {}, hooks = {}) {
     const timeline = {
       id: connectionId,
       protocolType: 'http-request',
       protocol: 'http',
-      options: { statusCode }
+      options: options
     }
     return new ProtocolAnimationController(timeline, hooks)
   }
 
-  static createHttpsRequest(connectionId, statusCode = 200, hooks = {}) {
+  static createHttpsRequest(connectionId, options = {}, hooks = {}) {
     const timeline = {
       id: connectionId,
       protocolType: 'https-request',
       protocol: 'https',
-      options: { statusCode }
+      options: options
     }
     return new ProtocolAnimationController(timeline, hooks)
   }

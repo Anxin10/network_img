@@ -383,6 +383,21 @@ export function getProtocolState(protocolType, options = {}) {
     lastStage.label = `Pong! (${options.rttMs}ms)`
   }
 
+  // For HTTP/S requests, customize based on method
+  if ((protocolType === 'http-request' || protocolType === 'https-request') && options.method) {
+    // Stage 1 is the request stage in the current definition
+    const requestStage = customizedState.stages[1]; 
+    if (requestStage) {
+      requestStage.step = options.method;
+      requestStage.label = `發送 ${options.method} 請求`;
+      if (options.method === 'POST' || options.method === 'PUT') {
+        requestStage.pulsing = true;
+      } else {
+        delete requestStage.pulsing; // Ensure it's off for GET/DELETE
+      }
+    }
+  }
+
   // Timeout duration 自定義
   if (protocolType === 'timeout' && options.timeout) {
     const waitingStage = customizedState.stages.find(s => s.step === 'Waiting');
